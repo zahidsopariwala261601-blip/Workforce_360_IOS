@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>WorkForce 360 — iOS Portal</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --border: #1e293b;
+      --accent: #60a5fa;
+      --glow: rgba(96, 165, 250, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #0f172a 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .iphone-stage {
+      width: 112px;
+      height: 136px;
+      margin: 0 auto 24px;
+      display: grid;
+      place-items: center;
+      animation: floatPhone 2.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 22px var(--glow));
+    }
+    @keyframes floatPhone {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .screen-pulse {
+      animation: screenGlow 2s ease-in-out infinite;
+    }
+    @keyframes screenGlow {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .bar {
+      height: 4px;
+      width: 100%;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 45%;
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      border-radius: 999px;
+      animation: loadingSlide 1.2s ease-in-out infinite;
+    }
+    @keyframes loadingSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: rgba(96, 165, 250, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: rgba(96, 165, 250, 0.22); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="iphone-stage" aria-hidden="true">
+      <svg width="92" height="132" viewBox="0 0 92 132" fill="none">
+        <!-- iPhone outer chassis -->
+        <rect x="8" y="4" width="76" height="124" rx="16" fill="#0b1220" stroke="#60a5fa" stroke-width="3"/>
+        <!-- Dynamic Island -->
+        <rect x="33" y="11" width="26" height="6" rx="3" fill="#1e293b"/>
+        <!-- Screen gradient -->
+        <rect class="screen-pulse" x="14" y="22" width="64" height="94" rx="10" fill="url(#iosScreen)"/>
+        <!-- Apple icon centered on screen -->
+        <path d="M51.8 66.2c-.1-4.8 3.9-7.1 4.1-7.2-2.2-3.3-5.7-3.7-6.9-3.8-2.9-.3-5.7 1.7-7.2 1.7-1.5 0-3.8-1.7-6.3-1.6-3.2.1-6.2 1.9-7.9 4.8-3.4 5.9-.9 14.6 2.4 19.4 1.6 2.3 3.5 4.9 6 4.8 2.4-.1 3.3-1.6 6.2-1.6s3.7 1.6 6.2 1.5c2.6 0 4.2-2.3 5.8-4.7 1.8-2.7 2.6-5.3 2.6-5.4-.1-.1-5-1.9-5-7.9zM47.1 52.1c1.3-1.6 2.2-3.8 2-6-1.9.1-4.3 1.3-5.6 2.9-1.2 1.4-2.3 3.7-2 5.9 2.1.2 4.3-1.1 5.6-2.8z" fill="#f8fafc"/>
+        <!-- Home indicator -->
+        <rect x="33" y="120" width="26" height="3" rx="1.5" fill="#475569"/>
+        <defs>
+          <linearGradient id="iosScreen" x1="14" y1="22" x2="78" y2="116" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#1d4ed8" stop-opacity="0.55"/>
+            <stop offset="1" stop-color="#0f172a" stop-opacity="0.9"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <h1>WorkForce 360 iOS Portal</h1>
+    <p id="status">Opening Safari PWA Portal...</p>
+    <div class="bar"><span></span></div>
+    <a id="fallbackLink" class="btn" href="#">Open iOS Portal</a>
+  </main>
+
+  <script>
+    // Replace with your live iOS PWA VPS URL (e.g. "https://portal.yourdomain.com/portal/dashboard")
+    const TARGET_URL = "https://YOUR_IOS_PWA_VPS_URL/portal/dashboard";
+    const REDIRECT_DELAY_MS = 1200;
+
+    const link = document.getElementById("fallbackLink");
+    const status = document.getElementById("status");
+
+    if (TARGET_URL.includes("YOUR_IOS_PWA_VPS_URL")) {
+      status.textContent = "Set TARGET_URL in index.html to your iOS PWA VPS URL.";
+      link.style.display = "none";
+    } else {
+      link.href = TARGET_URL;
+      setTimeout(() => {
+        window.location.replace(TARGET_URL);
+      }, REDIRECT_DELAY_MS);
+    }
+  </script>
+</body>
+</html>
